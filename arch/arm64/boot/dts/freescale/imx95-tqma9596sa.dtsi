@@ -807,8 +807,10 @@
 	};
 
 	pinctrl_mdio: mdiogrp {
-		fsl,pins = <IMX95_PAD_ENET1_MDC__NETCMIX_TOP_NETC_MDC		0x51e>,
-			   <IMX95_PAD_ENET1_MDIO__NETCMIX_TOP_NETC_MDIO		0x51e>;
+		fsl,pins = /* FSEL 10b | DSE x4 (PD in enet phy) */
+			   <IMX95_PAD_ENET1_MDC__NETCMIX_TOP_NETC_MDC		0x11e>,
+			   /* FSEL 10b | DSE x4 (PU on board) */
+			   <IMX95_PAD_ENET1_MDIO__NETCMIX_TOP_NETC_MDIO		0x11e>;
 	};
 
 	pinctrl_pcf85063: pcf85063grp {
