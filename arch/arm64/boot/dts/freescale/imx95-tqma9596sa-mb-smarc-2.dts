@@ -29,7 +29,6 @@
 		i2c7 = &lpi2c8;
 		mmc0 = &usdhc1;
 		mmc1 = &usdhc2;
-		rtc0 = &pcf85063;
 		rtc1 = &scmi_bbm;
 		serial0 = &lpuart1;
 		serial1 = &lpuart2;
@@ -164,34 +163,18 @@
 	status = "okay";
 };
 
-&ethphy0 {
+&ethphy12 {
 	/* LED1: 1Gbit/s, LED2: link+activity */
 	ti,led-function = <0x0b50>;
 	/* LED1/2: active high, driven by PHY function */
 	ti,led-ctrl = <0x1441>;
 };
 
-&ethphy3 {
+&ethphy15 {
 	/* LED1: 1Gbit/s, LED2: link+activity */
 	ti,led-function = <0x0b50>;
 	/* LED1/2: active high, driven by PHY function */
 	ti,led-ctrl = <0x1441>;
-};
-
-&expander2 {
-	pcie1-clk-en-hog {
-		gpio-hog;
-		gpios = <14 GPIO_ACTIVE_HIGH>;
-		output-high;
-		line-name = "PCIE1_CLK_EN";
-	};
-
-	pcie2-clk-en-hog {
-		gpio-hog;
-		gpios = <15 GPIO_ACTIVE_HIGH>;
-		output-high;
-		line-name = "PCIE2_CLK_EN";
-	};
 };
 
 &flexcan1 {
@@ -222,7 +205,7 @@
 	};
 };
 
-&lpi2c1 {
+&lpi2c5 {
 	tlv320aic3x04: audio-codec@18 {
 		compatible = "ti,tlv320aic32x4";
 		reg = <0x18>;
@@ -256,13 +239,13 @@
 	};
 };
 
-/* SER0 */
+/* SER3 (SM Cortex-M33 for development) */
 &lpuart1 {
 	status = "reserved";
 };
 
-/* SER3 */
-&lpuart5 {
+/* SER2 (optional Cortex-M7) */
+&lpuart2 {
 	status = "okay";
 };
 
@@ -271,7 +254,7 @@
 	status = "okay";
 };
 
-/* SER2 */
+/* SER0 */
 &lpuart8 {
 	status = "okay";
 };
@@ -300,14 +283,10 @@
 	status = "okay";
 };
 
-/* X4 */
+/* X44 mPCIe */
 &usb2 {
-	srp-disable;
-	hnp-disable;
-	adp-disable;
-	/* DR not yet supported */
-	dr_mode = "peripheral";
-	disable-over-current;
+	/* DR not supported */
+	dr_mode = "host";
 	status = "okay";
 };
 
