@@ -313,6 +313,9 @@
 
 /* X16 */
 &usdhc2 {
+	vmmc-supply = <&reg_sdvmmc>;
+	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
+	disable-wp;
 	no-mmc;
 	no-sdio;
 	status = "okay";
