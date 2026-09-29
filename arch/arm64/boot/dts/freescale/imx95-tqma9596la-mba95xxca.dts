@@ -172,6 +172,14 @@
 		enable-active-high;
 	};
 
+	reg_5v0: regulator-5v0 {
+		compatible = "regulator-fixed";
+		regulator-name = "5V0";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		regulator-always-on;
+	};
+
 	reg_12v0: regulator-12v0 {
 		compatible = "regulator-fixed";
 		regulator-name = "12V0";
@@ -208,6 +216,7 @@
 		regulator-name = "USB3_VBUS";
 		gpio = <&gpio4 1 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
+		vin-supply = <&reg_5v0>;
 	};
 
 	reserved-memory {
