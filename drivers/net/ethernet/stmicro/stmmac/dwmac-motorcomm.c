@@ -11,7 +11,10 @@
 #include <linux/io.h>
 #include <linux/iopoll.h>
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/pci.h>
+#include <linux/phy.h>
+#include <linux/property.h>
 #include <linux/slab.h>
 #include <linux/stmmac.h>
 
@@ -259,6 +262,11 @@ motorcomm_default_plat_data(struct pci_dev *pdev)
 	return plat;
 }
 
+static void motorcomm_put_mdio_node(void *data)
+{
+	of_node_put(data);
+}
+
 static void motorcomm_free_irq(void *data)
 {
 	struct pci_dev *pdev = data;
@@ -311,6 +319,23 @@ static int motorcomm_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 		return -ENOMEM;
 
 	plat->bsp_priv = priv;
+
+	plat->mdio_node = of_get_child_by_name(dev_of_node(&pdev->dev), "mdio");
+	ret = devm_add_action_or_reset(&pdev->dev, motorcomm_put_mdio_node,
+				       plat->mdio_node);
+	if (ret)
+		return ret;
+
+	if (plat->mdio_node) {
+		struct fwnode_handle *phy;
+
+		phy = fwnode_get_phy_node(dev_fwnode(&pdev->dev));
+		if (IS_ERR(phy))
+			dev_warn(&pdev->dev,
+				 "mdio node without phy-handle, interface cannot be opened\n");
+		else
+			fwnode_handle_put(phy);
+	}
 
 	ret = pcim_enable_device(pdev);
 	if (ret)
