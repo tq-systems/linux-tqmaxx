@@ -83,6 +83,7 @@ dtb-$(CONFIG_ARCH_OMAP4) += \
 	omap4-xyboard-mz609.dtb \
 	omap4-xyboard-mz617.dtb
 
+am335x-mba335x-lvds-tm070jvhg33-dtbs := am335x-mba335x.dtb am335x-mba335x-lvds-tm070jvhg33.dtbo
 am335x-mba335x-rgb-cdtech-dc44-dtbs := am335x-mba335x.dtb am335x-mba335x-rgb-cdtech-dc44.dtbo
 
 dtb-$(CONFIG_SOC_AM33XX) += \
@@ -105,6 +106,7 @@ dtb-$(CONFIG_SOC_AM33XX) += \
 	am335x-icev2.dtb \
 	am335x-lxm.dtb \
 	am335x-mba335x.dtb \
+	am335x-mba335x-lvds-tm070jvhg33.dtb \
 	am335x-mba335x-rgb-cdtech-dc44.dtb \
 	am335x-moxa-uc-2101.dtb \
 	am335x-moxa-uc-8100-me-t.dtb \
