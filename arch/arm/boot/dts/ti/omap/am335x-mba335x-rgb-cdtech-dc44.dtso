@@ -57,7 +57,7 @@
 	#size-cells = <0>;
 
 	polytouch: touch@38 {
-		compatible = "edt,edt-ft5406", "edt,edt-ft5x06";
+		compatible = "edt,edt-ft5406";
 		reg = <0x38>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&polytouch_pins>;
