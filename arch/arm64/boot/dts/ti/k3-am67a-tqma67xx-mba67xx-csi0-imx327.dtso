@@ -29,7 +29,7 @@
 	#size-cells = <0>;
 
 	vc_ctrl_csi0: controller@10 {
-		compatible = "vision-components,mipi-module";
+		compatible = "vision-components,mipi-module-controller";
 		reg = <0x10>;
 		#clock-cells = <0>;
 		vcc-supply = <&reg_3v3>;
