@@ -35,6 +35,8 @@
 
 &oldi0_dss0 {
 	ti,companion-oldi = <&oldi1_dss0>;
+	ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
+
 	status = "okay";
 };
 
@@ -61,7 +63,9 @@
 
 &oldi1_dss0 {
 	ti,companion-oldi = <&oldi0_dss0>;
+	ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
 	ti,secondary-oldi;
+
 	status = "okay";
 };
 
@@ -91,6 +95,7 @@
 	data-mapping = "vesa-24";
 	width-mm = <476>;
 	height-mm = <268>;
+
 	status = "okay";
 
 	panel-timing {
