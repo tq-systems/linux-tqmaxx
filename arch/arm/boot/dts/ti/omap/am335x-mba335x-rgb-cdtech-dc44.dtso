@@ -19,6 +19,7 @@
 		compatible = "cdtech,s070swv29hg-dc44";
 		backlight = <&backlight>;
 		enable-gpios = <&expander1 1 GPIO_ACTIVE_HIGH>;
+		power-supply = <&vcc5v0>;
 
 		port {
 			panel_in: endpoint {
@@ -64,6 +65,8 @@
 		interrupt-parent = <&gpio2>;
 		interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
 		wake-gpios = <&expander1 0 0>;
+		iovcc-supply = <&vcc3v3>;
+		vcc-supply = <&vcc3v3>;
 	};
 };
 
