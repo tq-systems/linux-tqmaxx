@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2021-2025 TQ-Systems GmbH <linux@ew.tq-group.com>, D-82229 Seefeld, Germany.
- * Authors: Gregor Herburger, Matthias Schiffer
+ * Copyright (c) 2021-2026 TQ-Systems GmbH <linux@ew.tq-group.com>, D-82229 Seefeld, Germany.
+ * Authors: Gregor Herburger, Nora Schiffer
  *
  * Based on:
  * Copyright (C) 2012 Texas Instruments Incorporated - http://www.ti.com/
