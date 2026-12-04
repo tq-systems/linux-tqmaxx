@@ -557,13 +557,15 @@
 	/* 0x50 / 0x51: SFP EEPROM */
 };
 
-/* X4 */
+/*
+ * MBa95xxCA X4
+ * max speed per data sheet without SCK loopback via pad (LPSPI_CFGR1[SAMPLE]):
+ * 30.0 MHz
+ */
 &lpspi4 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_lpspi4>;
 	cs-gpios = <&gpio5 14 GPIO_ACTIVE_LOW>, <&gpio5 13 GPIO_ACTIVE_LOW>;
-	/* per datasheet, without SCK loopback via pad (LPSPI_CFGR1[SAMPLE]) */
-	spi-max-frequency = <30000000>;
 	status = "okay";
 
 	spidev0: spi@0 {
