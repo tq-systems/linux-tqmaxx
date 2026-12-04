@@ -869,6 +869,13 @@
 };
 
 &scmi_iomuxc {
+	pinctrl_emdio: emdiogrp {
+		fsl,pins = /* PD | FSEL 10b | DSE x4 */
+			   <IMX95_PAD_ENET2_MDC__NETCMIX_TOP_NETC_MDC		0x51e>,
+			   /* FSEL 10b | DSE x4 */
+			   <IMX95_PAD_ENET2_MDIO__NETCMIX_TOP_NETC_MDIO		0x11e>;
+	};
+
 	pinctrl_enetc0: enetc0grp {
 		fsl,pins = /* HYS | FSEL 10b | DSE x0 */
 			   <IMX95_PAD_ENET1_RD0__NETCMIX_TOP_ETH0_RGMII_RD0		0x1100>,
@@ -973,13 +980,6 @@
 		fsl,pins = <IMX95_PAD_GPIO_IO12__LPUART8_TX			0x31e>,
 			   <IMX95_PAD_GPIO_IO13__LPUART8_RX			0x1300>,
 			   <IMX95_PAD_GPIO_IO15__LPUART8_RTS_B			0x31e>;
-	};
-
-	pinctrl_emdio: emdiogrp {
-		fsl,pins = /* PD | FSEL 10b | DSE x4 */
-			   <IMX95_PAD_ENET2_MDC__NETCMIX_TOP_NETC_MDC		0x51e>,
-			   /* FSEL 10b | DSE x4 */
-			   <IMX95_PAD_ENET2_MDIO__NETCMIX_TOP_NETC_MDIO		0x11e>;
 	};
 
 	pinctrl_pcie0: pcie0grp {
