@@ -960,6 +960,7 @@
 	pinctrl_lpuart2: lpuart2grp {
 		fsl,pins = <IMX95_PAD_UART2_TXD__AONMIX_TOP_LPUART2_TX		0x31e>,
 			   <IMX95_PAD_UART2_RXD__AONMIX_TOP_LPUART2_RX		0x1300>;
+		status = "reserved";
 	};
 
 	pinctrl_lpuart5: lpuart5grp {
