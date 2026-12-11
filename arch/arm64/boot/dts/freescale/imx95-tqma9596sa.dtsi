@@ -40,12 +40,12 @@
 			linux,cma-default;
 		};
 
-		vpu_boot: vpu_boot@a0000000 {
+		vpu_boot: vpu-boot@a0000000 {
 			reg = <0 0xa0000000 0 0x100000>;
 			no-map;
 		};
 
-		mali_protected: mali_protected {
+		mali_protected: mali-protected@a0100000 {
 			reg = <0 0xa0100000 0 0x1000000>;
 			no-map;
 		};
