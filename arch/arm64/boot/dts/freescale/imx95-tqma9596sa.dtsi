@@ -259,6 +259,38 @@
 				  "GBE1_SDP_DIR", "PCIE1_RST#", "PCIE2_RST#", "DP_BRIDGE_EN",
 				  "HUB_RST#", "QSPI_RESET#", "PCIE1_CLK_EN", "PCIE2_CLK_EN";
 
+		gbe0_sdp_dir_input_hog: gbe0-sdp-dir-input-hog {
+			gpio-hog;
+			gpios = <7 GPIO_ACTIVE_LOW>;
+			output-high;
+			line-name = "GBE0_SDP_DIR";
+		};
+
+		gbe0_sdp_dir_output_hog: gbe0-sdp-dir-output-hog {
+			gpio-hog;
+			gpios = <7 GPIO_ACTIVE_LOW>;
+			output-low;
+			line-name = "GBE0_SDP_DIR";
+
+			status = "disabled";
+		};
+
+		gbe1_sdp_dir_input_hog: gbe1-sdp-dir-input-hog {
+			gpio-hog;
+			gpios = <7 GPIO_ACTIVE_LOW>;
+			output-high;
+			line-name = "GBE1_SDP_DIR";
+		};
+
+		gbe1_sdp_dir_output_hog: gbe1-sdp-dir-output-hog {
+			gpio-hog;
+			gpios = <7 GPIO_ACTIVE_HIGH>;
+			output-low;
+			line-name = "GBE1_SDP_DIR";
+
+			status = "disabled";
+		};
+
 		pcie1-clk-en-hog {
 			gpio-hog;
 			gpios = <14 GPIO_ACTIVE_HIGH>;

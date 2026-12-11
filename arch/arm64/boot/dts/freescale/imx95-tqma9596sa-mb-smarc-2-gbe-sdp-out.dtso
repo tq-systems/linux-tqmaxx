@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
+/*
+ * Copyright (c) 2026 TQ-Systems GmbH <linux@ew.tq-group.com>,
+ * D-82229 Seefeld, Germany.
+ * Author: Markus Niebel
+ */
+
+/dts-v1/;
+/plugin/;
+
+&gbe0_sdp_dir_input_hog {
+	status = "disabled";
+};
+
+&gbe0_sdp_dir_output_hog {
+	status = "okay";
+};
+
+&gbe1_sdp_dir_input_hog {
+	status = "disabled";
+};
+
+&gbe1_sdp_dir_output_hog {
+	status = "okay";
+};
