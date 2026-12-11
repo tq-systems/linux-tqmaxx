@@ -389,6 +389,10 @@
 	pinctrl-0 = <&pinctrl_lpuart8>;
 };
 
+&mali {
+	protected-memory-allocator = <&mali_pma>;
+};
+
 &mipi_dsi {
 	ports {
 		port@1 {
