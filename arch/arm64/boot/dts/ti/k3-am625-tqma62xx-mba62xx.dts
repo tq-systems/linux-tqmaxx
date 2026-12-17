@@ -191,7 +191,10 @@
 
 &audio_refclk0 {
 	/* Set parent to POSTDIV1_16FFT_MAIN_1_HSDIVOUT6, for 96MHz clock output */
+	assigned-clocks = <&k3_clks 157 0>;
 	assigned-clock-parents = <&k3_clks 157 7>;
+	/* Set default clock rate of 96MHz */
+	assigned-clock-rates = <96000000>;
 };
 
 &cpsw3g {
