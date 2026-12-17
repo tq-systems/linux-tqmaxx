@@ -275,6 +275,13 @@
 	};
 };
 
+&audio_refclk1 {
+	assigned-clocks = <&k3_clks 157 18>;
+	assigned-clock-parents = <&k3_clks 157 33>;
+	/* Set default clock rate of 96MHz */
+	assigned-clock-rates = <96000000>;
+};
+
 &cpsw3g {
 	pinctrl-names = "default";
 	pinctrl-0 = <&rgmii1_pins &rgmii2_pins>;
